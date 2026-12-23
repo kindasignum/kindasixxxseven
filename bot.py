@@ -303,14 +303,25 @@ def fmt_dur(minutes: int) -> str:
 
 
 def calc_free_points(minutes: int) -> float:
-    """Свободный бег: <25 мин — 0; 25–49 — 0,5; 50–104 — 1; 105–134 — 1,5; затем +0,5 за каждые 30 минут."""
-    if minutes < 25:
+    """
+    Шаг: 30–49 → 25 мин (стартовый), далее — 30 мин, цена деления 0,5.
+    0–29    → 0
+    30–49   → 0,5
+    50–74   → 1
+    75–104  → 1,5
+    105–134 → 2
+    135–164 → 2,5
+    165–194 → 3
+    и т.д.
+    """
+    if minutes < 30:
         return 0.0
     if minutes < 50:
         return 0.5
-    if minutes < 105:
+    if minutes < 75:
         return 1.0
-    return 1.5 + ((minutes - 105) // 30) * 0.5
+    # далее шаг 30 минут, начиная с 75 → 1,5
+    return 1.5 + ((minutes - 75) // 30) * 0.5
 
 
 def minutes_of(p) -> int:
